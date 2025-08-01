@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>Game Result</h1>
+    <div id="final-result" class="result-text">Loading...</div>
+    <button class="modern-btn" onclick="goBack()"> Play Again</button>
+  </div>
+
+  <script>
+    const result = localStorage.getItem('gameResult');
+    document.getElementById('final-result').innerText = result || 'No result found.';
+    function goBack() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
